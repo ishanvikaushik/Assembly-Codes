@@ -1,0 +1,30 @@
+	AREA RESET, DATA, READONLY
+	EXPORT __Vectors
+__Vectors
+	DCD 0X10000000
+	DCD Reset_Handler
+	ALIGN 
+	AREA mycode, CODE, READONLY 
+	ENTRY
+	EXPORT Reset_Handler
+Reset_Handler
+	MOV R0,#0
+	MOV R1,#1
+	MOV R2,#10
+	LDR R3,=DST
+	STR R0,[R3],#4
+	STR R1,[R3],#4
+	SUB R2,R2,#2
+FIB 
+	ADD R4,R0,R1
+	STR R4,[R3],#4
+	MOV R0,R1
+	MOV R1,R4
+	SUBS R2,#1
+	BNE FIB
+STOP
+	B STOP
+	AREA mydata,DATA,READWRITE
+DST DCD 0,0,0,0,0,0,0,0,0,0
+	END
+	
